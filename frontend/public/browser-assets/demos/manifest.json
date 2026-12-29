@@ -1,0 +1,61 @@
+{
+  "dataset_source": "JamieWithofs/Deepfake-and-real-images",
+  "split": "test",
+  "note": "All AGENTIX 2K26 demo samples are sourced from the public held-out test split of JamieWithofs/Deepfake-and-real-images. Running a demo executes the full live 5-agent inference pipeline \u2014 no detection results are hardcoded or fabricated.",
+  "demos": [
+    {
+      "id": "demo-1-real",
+      "title": "DEMO 1 \u2014 Genuine Photograph",
+      "badge": "REAL SAMPLE",
+      "media_type": "image",
+      "filename": "demo_1_real.jpg",
+      "description": "Unmanipulated human portrait photograph from the held-out test split. Executes full 5-agent analysis, ELA, 2D FFT, and Grad-CAM.",
+      "ground_truth_label": "Real (dataset label)",
+      "provenance": {
+        "row_idx": 6000,
+        "dataset_label": "Real",
+        "size": "256x256",
+        "faces_detected": 1
+      }
+    },
+    {
+      "id": "demo-2-deepfake",
+      "title": "DEMO 2 \u2014 Known Manipulated / AI Sample",
+      "badge": "DEEPFAKE SAMPLE",
+      "media_type": "image",
+      "filename": "demo_2_deepfake.jpg",
+      "description": "Labelled manipulated/synthetic facial sample from the held-out test split. Demonstrates live deepfake scoring and attention localization.",
+      "ground_truth_label": "Fake / Deepfake (dataset label)",
+      "provenance": {
+        "row_idx": 100,
+        "dataset_label": "Fake",
+        "size": "256x256",
+        "faces_detected": 2
+      }
+    },
+    {
+      "id": "demo-3-video-mix",
+      "title": "DEMO 3 \u2014 Mixed-Segment Video Clip",
+      "badge": "VIDEO TIMELINE",
+      "media_type": "video",
+      "filename": "demo_3_video_mix.mp4",
+      "description": "4-second H.264 MP4 containing genuine frames (0\u20132s) followed by manipulated frames (2\u20134s) for live frame-by-frame timeline detection.",
+      "ground_truth_label": "Mixed (0\u20132s Real, 2\u20134s Fake)",
+      "provenance": {
+        "fps": 12,
+        "duration_sec": 4.0,
+        "total_frames": 48,
+        "segments": [
+          {
+            "range_sec": "0.0 - 2.0",
+            "source_label": "Real (test split portrait)"
+          },
+          {
+            "range_sec": "2.0 - 4.0",
+            "source_label": "Fake / Manipulated (test split sample)"
+          }
+        ]
+      }
+    }
+  ]
+}

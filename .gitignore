@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Frontend build
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Environment secrets
+.env
+*.local
+
+# Runtime temp & local database (keep demos, eval_results.json, YuNet model)
+backend/data/temp/
+backend/data/artifacts/
+backend/data/neuronex.db
+backend/data/*.db-journal
+
+# OS / Editor
+.DS_Store
+Thumbs.db

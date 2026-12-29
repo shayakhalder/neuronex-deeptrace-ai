@@ -1,0 +1,77 @@
+{
+  "evaluated_at": "2026-12-29T04:19:29.368232+00:00",
+  "model_id": "dima806/deepfake_vs_real_image_detection",
+  "model_architecture": "ViTForImageClassification",
+  "device": "cpu",
+  "dataset": {
+    "id": "JamieWithofs/Deepfake-and-real-images",
+    "split": "test",
+    "split_integrity": "Held-out test split only (separate from train and validation splits).",
+    "samples_evaluated": 100,
+    "samples_real": 50,
+    "samples_fake": 50,
+    "skipped_errors": 0,
+    "decision_threshold": 0.5,
+    "positive_class": "Fake / Deepfake"
+  },
+  "metrics": {
+    "accuracy": 0.99,
+    "precision": 0.9804,
+    "recall": 1.0,
+    "f1_score": 0.9901,
+    "roc_auc": 1.0
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Real (Actual)",
+      "Fake (Actual)"
+    ],
+    "matrix": [
+      [
+        49,
+        1
+      ],
+      [
+        0,
+        50
+      ]
+    ],
+    "tn": 49,
+    "fp": 1,
+    "fn": 0,
+    "tp": 50
+  },
+  "roc_curve": [
+    {
+      "fpr": 0.0,
+      "tpr": 0.0
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.02
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.16
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 0.2
+    },
+    {
+      "fpr": 0.0,
+      "tpr": 1.0
+    },
+    {
+      "fpr": 1.0,
+      "tpr": 1.0
+    }
+  ],
+  "latency_stats_ms": {
+    "mean": 247.52,
+    "median": 224.22,
+    "p95": 351.89
+  },
+  "total_eval_runtime_sec": 40.12,
+  "caveat": "Measured on a 100-sample balanced subset of the JamieWithofs/Deepfake-and-real-images test split for live CPU verification. Small subsets have wider confidence intervals than the upstream 56K-sample benchmark and should not be interpreted as universal real-world accuracy."
+}
