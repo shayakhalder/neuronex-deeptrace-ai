@@ -1,11 +1,11 @@
 import { api, formatDuration, formatPct } from '../api/client';
 
 const GEMINI_STORAGE_KEY = 'neuronex_gemini_cfg_v1';
-const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 export const GEMINI_MODELS = [
-  { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Fast & Smart)' },
-  { id: 'gemini-2.0-flash', label: 'Gemini 2.0 Flash (Balanced)' },
+  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (Fastest & Free Tier)' },
+  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (Smartest & Free Tier)' },
 ];
 
 export function getGeminiSettings() {
@@ -13,12 +13,11 @@ export function getGeminiSettings() {
     const raw = localStorage.getItem(GEMINI_STORAGE_KEY);
     if (!raw) return { apiKey: '', model: DEFAULT_GEMINI_MODEL };
     const parsed = JSON.parse(raw);
+    const savedModel = typeof parsed?.model === 'string' ? parsed.model.trim() : '';
+    const validIds = GEMINI_MODELS.map((m) => m.id);
     return {
       apiKey: typeof parsed?.apiKey === 'string' ? parsed.apiKey.trim() : '',
-      model:
-        typeof parsed?.model === 'string' && parsed.model.trim()
-          ? parsed.model.trim()
-          : DEFAULT_GEMINI_MODEL,
+      model: validIds.includes(savedModel) ? savedModel : DEFAULT_GEMINI_MODEL,
     };
   } catch {
     return { apiKey: '', model: DEFAULT_GEMINI_MODEL };
@@ -220,7 +219,7 @@ USER CONTEXT RIGHT NOW:
 async function callGeminiLive(question, history, ctx, settings) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     settings.model || DEFAULT_GEMINI_MODEL
-  )}:generateContent?key=${encodeURIComponent(settings.apiKey)}`;
+  )}:generateContent`;
 
   const recentHistory = (history || [])
     .slice(-8)
@@ -246,7 +245,10 @@ async function callGeminiLive(question, history, ctx, settings) {
 
   const res = await fetch(endpoint, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': settings.apiKey,
+    },
     body: JSON.stringify(payload),
   });
 

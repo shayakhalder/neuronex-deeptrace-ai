@@ -476,7 +476,7 @@ export default function ChatAssistant() {
                       type="password"
                       value={keyDraft}
                       onChange={(e) => setKeyDraft(e.target.value)}
-                      placeholder="AIza... (Google Gemini API key)"
+                      placeholder="AQ. ... (Google AI Studio API key)"
                       className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyanx/60"
                     />
                     <select
