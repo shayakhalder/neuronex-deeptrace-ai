@@ -1,6 +1,9 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import Layout from './components/Layout';
+import IntroSplash from './components/IntroSplash';
+import { PortalProvider } from './components/DetectionPortal';
 import LandingPage from './pages/LandingPage';
 import DashboardPage from './pages/DashboardPage';
 import ImageLabPage from './pages/ImageLabPage';
@@ -12,11 +15,18 @@ import EvaluationPage from './pages/EvaluationPage';
 import AboutPage from './pages/AboutPage';
 import ResultsDetailPage from './pages/ResultsDetailPage';
 
-export default function App() {
+function AnimatedRoutes() {
+  const location = useLocation();
   return (
-    <BrowserRouter>
-      <Layout>
-        <Routes>
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Routes location={location}>
           <Route path="/" element={<LandingPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/image-lab" element={<ImageLabPage />} />
@@ -29,7 +39,20 @@ export default function App() {
           <Route path="/results/:id" element={<ResultsDetailPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </Layout>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <IntroSplash />
+      <PortalProvider>
+        <Layout>
+          <AnimatedRoutes />
+        </Layout>
+      </PortalProvider>
     </BrowserRouter>
   );
 }

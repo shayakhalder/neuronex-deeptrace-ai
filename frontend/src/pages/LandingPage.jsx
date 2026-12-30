@@ -15,6 +15,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import NeuralCanvas from '../components/NeuralCanvas';
+import { useDetectionPortal } from '../components/DetectionPortal';
 import { api } from '../api/client';
 
 const AGENTS = [
@@ -55,6 +56,7 @@ export default function LandingPage() {
   const [runningDemo, setRunningDemo] = useState(null);
   const [demoError, setDemoError] = useState('');
   const navigate = useNavigate();
+  const { enterLab } = useDetectionPortal();
 
   useEffect(() => {
     api.listDemos().then((d) => setDemos(d.demos || [])).catch(() => {});
@@ -117,10 +119,10 @@ export default function LandingPage() {
               transition={{ duration: 0.55, delay: 0.18 }}
               className="flex flex-wrap items-center gap-4 pt-2"
             >
-              <Link to="/image-lab" className="btn-primary !px-7 !py-3.5">
+              <button type="button" onClick={() => enterLab('/image-lab')} className="btn-primary !px-7 !py-3.5">
                 START DETECTION
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </button>
               <Link to="/agents" className="btn-secondary !px-7 !py-3.5">
                 EXPLORE TECHNOLOGY
               </Link>

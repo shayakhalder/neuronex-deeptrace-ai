@@ -15,6 +15,7 @@ import {
   Home,
 } from 'lucide-react';
 import { api } from '../api/client';
+import { useDetectionPortal } from './DetectionPortal';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: Home, end: true },
@@ -33,6 +34,7 @@ export default function Layout({ children }) {
   const [health, setHealth] = useState(null);
   const location = useLocation();
   const isLanding = location.pathname === '/';
+  const { enterLab } = useDetectionPortal();
 
   useEffect(() => {
     setMobileOpen(false);
@@ -94,9 +96,9 @@ export default function Layout({ children }) {
                 <span className={`w-1.5 h-1.5 rounded-full ${modelLive ? 'bg-emerald-400' : 'bg-amber-400'}`} />
                 {isBrowserAI ? 'BROWSER AI READY' : modelLive ? 'ViT ENGINE READY' : health?.status === 'offline' ? 'API OFFLINE' : 'CHECKING MODEL'}
               </span>
-              <Link to="/image-lab" className="btn-primary !py-2 !px-4 !text-xs">
+              <button type="button" onClick={() => enterLab('/image-lab')} className="btn-primary !py-2 !px-4 !text-xs">
                 START DETECTION
-              </Link>
+              </button>
             </div>
           </div>
         </header>
@@ -207,9 +209,9 @@ export default function Layout({ children }) {
               <span className={`w-1.5 h-1.5 rounded-full ${modelLive ? 'bg-emerald-400' : 'bg-amber-400'}`} />
               {isBrowserAI ? 'Browser ONNX AI Active ($0 Serverless)' : modelLive ? 'Pretrained ViT Active' : 'Model Loading / Unavailable'}
             </span>
-            <Link to="/image-lab" className="btn-primary !py-2 !px-3.5 !text-xs">
+            <button type="button" onClick={() => enterLab('/image-lab')} className="btn-primary !py-2 !px-3.5 !text-xs">
               New Scan
-            </Link>
+            </button>
           </div>
         </header>
 
