@@ -25,14 +25,6 @@ export function PortalProvider({ children }) {
   const enterLab = useCallback(
     (to = '/image-lab') => {
       if (active) return;
-      try {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          navigate(to);
-          return;
-        }
-      } catch {
-        // continue with animation
-      }
 
       setStepIdx(0);
       setActive(true);

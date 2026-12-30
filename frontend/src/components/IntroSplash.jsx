@@ -2,33 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck } from 'lucide-react';
 
-const SESSION_KEY = 'nx_intro_seen_v1';
-
 export default function IntroSplash() {
-  const [visible, setVisible] = useState(() => {
-    try {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-      return sessionStorage.getItem(SESSION_KEY) !== '1';
-    } catch {
-      return false;
-    }
-  });
+  const [visible, setVisible] = useState(true);
   const [phase, setPhase] = useState(0);
 
   const finish = () => {
-    try {
-      sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      // ignore storage errors
-    }
     setVisible(false);
   };
 
   useEffect(() => {
     if (!visible) return;
-    const t1 = setTimeout(() => setPhase(1), 550);
-    const t2 = setTimeout(() => setPhase(2), 1250);
-    const t3 = setTimeout(finish, 2050);
+    const t1 = setTimeout(() => setPhase(1), 600);
+    const t2 = setTimeout(() => setPhase(2), 1350);
+    const t3 = setTimeout(finish, 2300);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
