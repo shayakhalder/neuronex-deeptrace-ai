@@ -2,17 +2,17 @@ import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const PALETTE = [
-  [0, 229, 255],    // cyanx
-  [103, 232, 249],  // bright cyan
+  [0, 229, 255],    // electric cyan
+  [125, 249, 255],  // neon ice cyan
   [59, 130, 246],   // electric blue
-  [139, 92, 246],   // violetx
-  [167, 139, 250],  // soft violet
-  [226, 232, 240],  // luminous ember white
+  [139, 92, 246],   // vivid violet
+  [196, 181, 253],  // bright lavender
+  [248, 250, 252],  // bright ember white
 ];
 
 /**
  * Fullscreen viral Instagram/Thanos-style cosmic dust disintegration transition
- * that sweeps across the viewport whenever the user switches between labs/pages.
+ * that sweeps visibly across the viewport whenever switching between labs/pages.
  */
 export default function DustTransition() {
   const location = useLocation();
@@ -41,35 +41,37 @@ export default function DustTransition() {
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Spawn luminous dust particles across the viewport with diagonal wave release times
-    const count = Math.min(260, Math.max(150, Math.floor((width * height) / 4800)));
+    // Dense swirling ember/dust field released in a diagonal disintegration wave
+    const count = Math.min(620, Math.max(360, Math.floor((width * height) / 2100)));
     const particles = Array.from({ length: count }, () => {
       const x = Math.random() * width;
       const y = Math.random() * height;
       const normDiag = (x / width) * 0.72 + (y / height) * 0.28; // top-left -> bottom-right wave
-      const releaseAt = normDiag * 0.34 + Math.random() * 0.14; // seconds
-      const life = 0.45 + Math.random() * 0.48;
+      const releaseAt = normDiag * 0.42 + Math.random() * 0.16; // seconds
+      const life = 0.5 + Math.random() * 0.55;
       const col = PALETTE[Math.floor(Math.random() * PALETTE.length)];
-      const big = Math.random() < 0.22;
+      const big = Math.random() < 0.3;
+      const shape = Math.random() < 0.45 ? 'flake' : 'dot';
       return {
         x0: x,
         y0: y,
-        x,
-        y,
-        vx: 110 + Math.random() * 240,
-        vy: -(45 + Math.random() * 145),
-        size: big ? 2.6 + Math.random() * 2.8 : 1.0 + Math.random() * 1.9,
+        vx: 140 + Math.random() * 300,
+        vy: -(55 + Math.random() * 190),
+        size: big ? 3.2 + Math.random() * 3.8 : 1.3 + Math.random() * 2.4,
         big,
-        swirlFreq: 4 + Math.random() * 6,
-        swirlAmp: 8 + Math.random() * 22,
+        shape,
+        swirlFreq: 4 + Math.random() * 6.5,
+        swirlAmp: 12 + Math.random() * 30,
         phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 6,
         releaseAt,
         life,
         col,
       };
     });
 
-    const totalDur = 0.96;
+    const totalDur = 1.18;
     const startTs = performance.now();
 
     const frame = (now) => {
@@ -81,21 +83,32 @@ export default function DustTransition() {
         return;
       }
 
-      // Soft sweeping disintegration mist wave (gives unmistakable depth)
-      const waveProg = Math.min(1, elapsed / 0.58);
-      const waveX = -width * 0.25 + width * 1.55 * waveProg;
-      const mistAlpha = Math.sin(waveProg * Math.PI) * 0.22;
-      if (mistAlpha > 0.005) {
-        const grad = ctx.createLinearGradient(waveX - 240, 0, waveX + 200, 0);
+      // Dramatic diagonal glowing mist curtain sweeping across viewport
+      const waveProg = Math.min(1, elapsed / 0.68);
+      const waveX = -width * 0.35 + width * 1.7 * waveProg;
+      const mistAlpha = Math.sin(waveProg * Math.PI) * 0.58;
+      if (mistAlpha > 0.008) {
+        ctx.save();
+        const grad = ctx.createLinearGradient(waveX - 280, -80, waveX + 240, 80);
         grad.addColorStop(0, 'rgba(3, 6, 18, 0)');
-        grad.addColorStop(0.45, `rgba(10, 20, 48, ${mistAlpha.toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(0, 229, 255, ${(mistAlpha * 0.45).toFixed(3)})`);
+        grad.addColorStop(0.32, `rgba(10, 20, 52, ${(mistAlpha * 0.85).toFixed(3)})`);
+        grad.addColorStop(0.5, `rgba(0, 229, 255, ${(mistAlpha * 0.62).toFixed(3)})`);
+        grad.addColorStop(0.62, `rgba(124, 92, 255, ${(mistAlpha * 0.5).toFixed(3)})`);
         grad.addColorStop(1, 'rgba(3, 6, 18, 0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
+
+        // Crisp luminous leading edge
+        ctx.beginPath();
+        ctx.moveTo(waveX + 18, 0);
+        ctx.lineTo(waveX - 95, height);
+        ctx.strokeStyle = `rgba(165, 243, 252, ${(mistAlpha * 0.72).toFixed(3)})`;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
       }
 
-      // Draw curling glowing dust specks
+      // Draw dense curling dust flakes & glowing embers
       for (let i = 0; i < particles.length; i++) {
         const pt = particles[i];
         const age = elapsed - pt.releaseAt;
@@ -103,32 +116,42 @@ export default function DustTransition() {
 
         const u = age / pt.life; // 0 -> 1
         const ease = 1 - Math.pow(1 - u, 2.2);
-        const px = pt.x0 + pt.vx * ease * pt.life * 1.25;
+        const px = pt.x0 + pt.vx * ease * pt.life * 1.3;
         const py =
           pt.y0 +
-          pt.vy * ease * pt.life * 1.15 +
+          pt.vy * ease * pt.life * 1.18 +
           Math.sin(age * pt.swirlFreq + pt.phase) * pt.swirlAmp * u;
 
-        const fadeIn = Math.min(1, u / 0.16);
-        const fadeOut = Math.pow(1 - u, 1.35);
-        const alpha = fadeIn * fadeOut * 0.92;
+        const fadeIn = Math.min(1, u / 0.12);
+        const fadeOut = Math.pow(1 - u, 1.25);
+        const alpha = fadeIn * fadeOut;
         if (alpha <= 0.01) continue;
 
-        const r = pt.size * (1 - 0.55 * u);
+        const r = pt.size * (1 - 0.5 * u);
         const [cr, cg, cb] = pt.col;
 
-        // Soft halo on larger embers (fast fake-glow without slow shadowBlur)
-        if (pt.big && r > 0.8) {
+        // Bright halo for large dust embers
+        if (pt.big && r > 0.9) {
           ctx.beginPath();
-          ctx.arc(px, py, r * 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${(alpha * 0.22).toFixed(3)})`;
+          ctx.arc(px, py, r * 3.1, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${(alpha * 0.28).toFixed(3)})`;
           ctx.fill();
         }
 
-        ctx.beginPath();
-        ctx.arc(px, py, Math.max(0.6, r), 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
-        ctx.fill();
+        if (pt.shape === 'flake') {
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(pt.rot + pt.vrot * age);
+          ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${(alpha * 0.95).toFixed(3)})`;
+          const s = Math.max(1.1, r * 1.35);
+          ctx.fillRect(-s * 0.5, -s * 0.38, s, s * 0.76);
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.arc(px, py, Math.max(0.8, r), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${(alpha * 0.98).toFixed(3)})`;
+          ctx.fill();
+        }
       }
 
       rafRef.current = requestAnimationFrame(frame);
