@@ -14,6 +14,7 @@ import ReportCentrePage from './pages/ReportCentrePage';
 import EvaluationPage from './pages/EvaluationPage';
 import AboutPage from './pages/AboutPage';
 import ResultsDetailPage from './pages/ResultsDetailPage';
+import DocumentLabPage from './pages/DocumentLabPage';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -31,6 +32,7 @@ function AnimatedRoutes() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/image-lab" element={<ImageLabPage />} />
           <Route path="/video-lab" element={<VideoLabPage />} />
+          <Route path="/document-lab" element={<DocumentLabPage />} />
           <Route path="/forensic-workspace" element={<ForensicWorkspacePage />} />
           <Route path="/agents" element={<AgentActivityPage />} />
           <Route path="/reports" element={<ReportCentrePage />} />

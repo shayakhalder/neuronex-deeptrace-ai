@@ -221,6 +221,31 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* NEW: 6-Agent Document Verification Lab */}
+      <section className="max-w-7xl mx-auto px-5 py-6">
+        <div className="glass-card rounded-3xl p-6 sm:p-8 border border-cyanx/30 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyanx/10 border border-cyanx/30 text-cyanx font-mono text-[10px] tracking-[0.14em]">
+              NEW MODULE • 6 SPECIALIZED AGENTS
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              AI Document Verification Lab
+            </h2>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Verify certificates, invoices, letters, contracts, and scanned IDs (<strong className="text-white">PDF, JPG, JPEG, PNG</strong>). Six agents inspect binary PDF revisions (<code className="font-mono text-cyanx">%%EOF</code>), software &amp; date metadata, localized JPEG ELA hotspots (red boxes), Sobel edge sharpness, noise consistency, and copy-move patch cloning.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => enterLab('/document-lab')}
+            className="btn-primary !px-7 !py-3.5 shrink-0"
+          >
+            VERIFY DOCUMENT
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </section>
+
       {/* AGENTIX 2K26 Live Demo Mode */}
       <section className="max-w-7xl mx-auto px-5 py-16">
         <div className="glass-card rounded-3xl p-6 sm:p-10 border border-violetx/25">

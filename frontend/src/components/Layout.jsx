@@ -13,6 +13,7 @@ import {
   Menu,
   X,
   Home,
+  FileCheck2,
 } from 'lucide-react';
 import { api } from '../api/client';
 import { useDetectionPortal } from './DetectionPortal';
@@ -22,6 +23,7 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'AI Dashboard', icon: LayoutDashboard },
   { to: '/image-lab', label: 'Image Detection Lab', icon: ImageIcon },
   { to: '/video-lab', label: 'Video Detection Lab', icon: Video },
+  { to: '/document-lab', label: 'Document Verifier', icon: FileCheck2 },
   { to: '/forensic-workspace', label: 'Forensic Workspace', icon: Microscope },
   { to: '/agents', label: 'Agent Activity', icon: Cpu },
   { to: '/reports', label: 'Report Centre', icon: FileText },
@@ -77,9 +79,9 @@ export default function Layout({ children }) {
                 { to: '/dashboard', label: 'Dashboard' },
                 { to: '/image-lab', label: 'Image Lab' },
                 { to: '/video-lab', label: 'Video Lab' },
+                { to: '/document-lab', label: 'Documents' },
                 { to: '/agents', label: 'Agents' },
                 { to: '/evaluation', label: 'Evaluation' },
-                { to: '/about', label: 'About' },
               ].map((item) => (
                 <NavLink
                   key={item.to}
